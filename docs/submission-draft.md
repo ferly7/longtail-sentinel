@@ -1,6 +1,6 @@
 # Superteam submission draft — LongTail Sentinel
 
-Status: **DRAFT — belum terkirim.** Isi placeholder di bawah hanya setelah
+Status: **TERKIRIM 12 Des 2026 14:19 WIB — "Submission Received!" di Superteam Earn.** Isi placeholder di bawah hanya setelah
 link aslinya ada. Tenggat submit: **16 Des 2026 06:59 WIB**
 (15 Des 2026 23:59 UTC). Trek: Long Tail — AI Agents with CoinGecko Data.
 
