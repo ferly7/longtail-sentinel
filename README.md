@@ -2,6 +2,8 @@
 
 **An auditable due-diligence agent for Solana long-tail tokens.**
 
+**Demo video (2:44):** https://youtu.be/JbY7nrlX5NE
+
 LongTail Sentinel scans trending and newly created Solana pools with the
 CoinGecko API, then independently verifies every candidate mint against
 Solana mainnet with JSON-RPC. It turns the evidence into a transparent
