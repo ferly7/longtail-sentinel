@@ -192,6 +192,15 @@ python3 -m longtail_sentinel scan --source new --limit 10
 python3 -m longtail_sentinel scan --demo --label AVOID
 ```
 
+Verified live run (12 Dec 2026, CoinGecko Analyst hackathon access):
+trending Solana pools returned 10 candidates — **3 WATCH, 5 REVIEW,
+2 AVOID** — with the top candidate `mihao` at **WATCH 100/100**
+($218,713 liquidity, GT Score 82/100, mint and freeze authority disabled,
+mint verified on Solana mainnet). A second live run over newly created
+pools also completed with 10 candidates. Largest-account concentration was
+rate-limited by the public Solana RPC in that run and is reported as
+missing data, never invented. Market data attribution: **CoinGecko API**.
+
 Read a Solana wallet balance (read-only):
 
 ```bash
