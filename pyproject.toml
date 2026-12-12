@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "longtail-sentinel"
+version = "0.1.0"
+description = "Auditable due-diligence agent for Solana long-tail tokens, powered by CoinGecko API data and Solana JSON-RPC verification."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+longtail-sentinel = "longtail_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

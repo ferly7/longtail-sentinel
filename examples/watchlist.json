@@ -1,0 +1,14 @@
+{
+  "network": "solana",
+  "note": "The MVP scans CoinGecko trending/new Solana pools. A mint watchlist mode is the next iteration after the Analyst key arrives.",
+  "policy": {
+    "labels": [
+      "WATCH",
+      "REVIEW",
+      "AVOID",
+      "INSUFFICIENT_DATA"
+    ],
+    "max_top5_concentration_pct": 70,
+    "min_liquidity_usd": 25000
+  }
+}

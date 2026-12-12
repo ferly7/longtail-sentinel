@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#07111f"/>
+  <g font-family="Arial, sans-serif">
+  <text x="64" y="76" font-size="44" font-weight="700" fill="#e8f1ff">LongTail Sentinel</text>
+  <text x="64" y="116" font-size="22" fill="#9db4d0">Auditable Solana long-tail due-diligence agent · DEMO data (synthetic)</text>
+  <text x="64" y="148" font-size="20" font-weight="700" fill="#e8f1ff">WATCH 1 · REVIEW 1 · AVOID 1 · INSUFFICIENT_DATA 1</text>
+
+  <rect x="64" y="170" width="1072" height="104" rx="16" fill="#0d1b2e" stroke="#35d99a" stroke-width="3"/>
+  <text x="96" y="214" font-size="30" font-weight="700" fill="#e8f1ff">DEMO</text>
+  <text x="1104" y="214" font-size="23" font-weight="700" fill="#35d99a" text-anchor="end">WATCH · 100/100</text>
+  <text x="96" y="250" font-size="20" fill="#c7d7ee">Liquidity $420k · Liquidity is comparatively deep ($420,000)</text>
+  <rect x="64" y="292" width="1072" height="104" rx="16" fill="#0d1b2e" stroke="#f2c14e" stroke-width="3"/>
+  <text x="96" y="336" font-size="30" font-weight="700" fill="#e8f1ff">MID</text>
+  <text x="1104" y="336" font-size="23" font-weight="700" fill="#f2c14e" text-anchor="end">REVIEW · 74/100</text>
+  <text x="96" y="372" font-size="20" fill="#c7d7ee">Liquidity $96k · Freeze authority is still active</text>
+  <rect x="64" y="414" width="1072" height="104" rx="16" fill="#0d1b2e" stroke="#94aac4" stroke-width="3"/>
+  <text x="96" y="458" font-size="30" font-weight="700" fill="#e8f1ff">GAPS</text>
+  <text x="1104" y="458" font-size="23" font-weight="700" fill="#94aac4" text-anchor="end">INSUFFICIENT_DATA · 38/100</text>
+  <text x="96" y="494" font-size="20" fill="#c7d7ee">Liquidity n/a · Missing: 24h price change, 24h volume, FDV/market cap…</text>
+  <rect x="64" y="536" width="1072" height="104" rx="16" fill="#0d1b2e" stroke="#ff7b7b" stroke-width="3"/>
+  <text x="96" y="580" font-size="30" font-weight="700" fill="#e8f1ff">RISK</text>
+  <text x="1104" y="580" font-size="23" font-weight="700" fill="#ff7b7b" text-anchor="end">AVOID · 0/100</text>
+  <text x="96" y="616" font-size="20" fill="#c7d7ee">Liquidity $8k · Thin liquidity ($8,500)</text>
+  <text x="64" y="728" font-size="18" fill="#9db4d0">CoinGecko API market data + Solana JSON-RPC mint verification · Research triage only</text>
+  </g>
+</svg>
