@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongTail Sentinel — Solana long-tail due-diligence agent</title>
+<meta name="description" content="Auditable due-diligence agent for Solana long-tail tokens: CoinGecko API discovery, Solana RPC mint verification, transparent WATCH / REVIEW / AVOID verdicts.">
+<style>
+:root{--bg:#0b1020;--card:#141b31;--card2:#1a2340;--text:#e8ecf8;--muted:#9aa7c7;--line:#263157;
+--watch:#2ecc71;--review:#f5b041;--avoid:#e74c3c;--insuff:#8e9bb5;--accent:#7c9cff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1d2a55,var(--bg));color:var(--text)}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2.4rem;margin:0 0 6px;letter-spacing:-.5px}h1 .dot{color:var(--accent)}
+.tag{color:var(--muted);font-size:1.05rem;max-width:760px;line-height:1.55}
+.btns{margin:20px 0 8px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;background:var(--accent);color:#0b1020;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card .n{font-size:1.9rem;font-weight:800}.card .l{color:var(--muted);font-size:.85rem;margin-top:2px}
+.n.watch{color:var(--watch)}.n.review{color:var(--review)}.n.avoid{color:var(--avoid)}
+h2{margin:36px 0 12px;font-size:1.35rem}
+.note{color:var(--muted);font-size:.9rem;line-height:1.5}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:600}
+.filters button.on{background:var(--accent);color:#0b1020;border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:11px 12px;text-align:left;font-size:.92rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+tr:last-child td{border-bottom:none}
+.sym{font-weight:800}.sub{color:var(--muted);font-size:.8rem}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.75rem;color:#0b1020}
+.b-WATCH{background:var(--watch)}.b-REVIEW{background:var(--review)}.b-AVOID{background:var(--avoid);color:#fff}.b-INSUFFICIENT_DATA{background:var(--insuff)}
+.score{font-weight:800}.pos{color:var(--watch)}.neg{color:var(--avoid)}
+details{margin-top:6px}summary{cursor:pointer;color:var(--accent);font-size:.82rem;font-weight:600}
+details ul{margin:8px 0 4px;padding-left:18px;color:var(--muted);font-size:.85rem;line-height:1.5}
+.flag{color:var(--review)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step .k{color:var(--accent);font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.step p{color:var(--muted);line-height:1.55;font-size:.93rem}
+code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:.85em}
+footer{margin-top:44px;color:var(--muted);font-size:.85rem;line-height:1.6;border-top:1px solid var(--line);padding-top:18px}
+a{color:var(--accent)}
+@media(max-width:720px){.hide{display:none}h1{font-size:1.9rem}}
+</style></head><body><div class="wrap">
+<h1>LongTail Sentinel<span class="dot">.</span></h1>
+<p class="tag">An auditable due-diligence agent for Solana long-tail tokens. CoinGecko API finds trending and new Solana pools; Solana JSON-RPC verifies every mint directly on mainnet; a transparent policy labels each candidate <b>WATCH</b>, <b>REVIEW</b>, <b>AVOID</b> or <b>INSUFFICIENT_DATA</b> — with the evidence attached. No trading, no wallet connection, no signals.</p>
+<div class="btns">
+<a class="btn" href="https://github.com/ferly7/longtail-sentinel">GitHub repo</a>
+<a class="btn ghost" href="https://youtu.be/JbY7nrlX5NE">▶ Demo video (2:44)</a>
+</div>
+
+<div class="cards">
+<div class="card"><div class="n">10</div><div class="l">candidates scanned (live, trending)</div></div>
+<div class="card"><div class="n watch">3</div><div class="l">WATCH</div></div>
+<div class="card"><div class="n review">5</div><div class="l">REVIEW</div></div>
+<div class="card"><div class="n avoid">2</div><div class="l">AVOID</div></div>
+<div class="card"><div class="n">100<span style="font-size:1rem;color:var(--muted)">/100</span></div><div class="l">top candidate: mihao · $218,713 liquidity · GT Score 82/100</div></div>
+</div>
+<p class="note">Verified live run snapshot — 12 December 2026, 06:37 UTC, CoinGecko trending Solana pools. This page shows that recorded run; run the agent from the repo for fresh data. Largest-account concentration was rate-limited on the public RPC during this run and is reported as missing data, never invented.</p>
+
+<h2>Candidate verdicts</h2>
+<div class="filters" id="filters"></div>
+<table><thead><tr><th>Token</th><th>Verdict</th><th>Score</th><th class="hide">Liquidity</th><th class="hide">24h volume</th><th class="hide">24h change</th><th class="hide">GT Score</th></tr></thead>
+<tbody id="rows"></tbody></table>
+
+<h2>How it works</h2>
+<div class="flow">
+<div class="step"><div class="k">1 · CoinGecko API</div><p>Pool discovery via <code>/onchain/networks/solana/trending_pools</code> and <code>new_pools</code>: price, liquidity, FDV, volume, price change, buy/sell flow, pool age, DEX — plus GT Score and token metadata per mint.</p></div>
+<div class="step"><div class="k">2 · Solana RPC</div><p>Every mint is cross-checked on Solana mainnet: <code>getAccountInfo</code> (mint/freeze authority), <code>getTokenSupply</code>, <code>getTokenLargestAccounts</code> (holder concentration). Market data alone is never trusted.</p></div>
+<div class="step"><div class="k">3 · Verdict</div><p>A transparent scoring policy with hard-flag gating — a high score with an active freeze authority is REVIEW, not WATCH. Output: text, JSON, HTML and append-only JSONL audit records with reasons, flags and missing data named.</p></div>
+</div>
+
+<h2>Run it yourself</h2>
+<p class="note">Python 3.10+, no third-party packages. Judges can run the offline demo without an API key; 12 unit tests pass offline. Setup, endpoint tables and the full policy are in the <a href="https://github.com/ferly7/longtail-sentinel">README</a>.</p>
+
+<footer>
+Built for the CoinGecko × Superteam Long Tail hackathon (AI Agents track).<br>
+Market data attribution: <a href="https://www.coingecko.com">CoinGecko API</a>.<br>
+Research triage only — not financial advice or a trading signal. A WATCH label means no visible red flags under this policy, not a safety guarantee.
+</footer>
+</div>
+<script>
+const DATA=[{"symbol": "mihao", "name": "ni hao cat", "dex": "PumpSwap", "price": 0.0033286804683480453, "liq": 218713.3485, "fdv": 3104193.93421544, "vol": 344802.442317463, "chg24": 27.096, "gt": 82, "score": 100.0, "label": "WATCH", "reasons": ["Liquidity clears the minimum gate ($218,713)", "Volume/liquidity ratio is in the normal band (1.58x)", "FDV/liquidity is contained (14.2x)", "24h move is not extreme (+27.1%)", "Buy/sell transaction flow is balanced (43% sells)", "Pool has survived 48 days", "CoinGecko GT Score is strong (82/100)", "Mint account verified directly on Solana mainnet", "Mint authority is disabled/not present", "Freeze authority is disabled/not present"], "flags": [], "missing": ["largest-account concentration"], "mint_auth": "disabled", "freeze_auth": "disabled", "verified": true}, {"symbol": "Aliens", "name": "Aliens are real", "dex": "PumpSwap", "price": 0.00014393578888865867, "liq": 56396.2653, "fdv": 143244.831956178, "vol": 83984.5614361034, "chg24": 22.429, "gt": 71, "score": 100.0, "label": "WATCH", "reasons": ["Liquidity clears the minimum gate ($56,396)", "Volume/liquidity ratio is in the normal band (1.49x)", "FDV/liquidity is contained (2.5x)", "24h move is not extreme (+22.4%)", "Buy/sell transaction flow is balanced (44% sells)", "Pool has survived 300 days", "CoinGecko GT Score is strong (71/100)", "Mint account verified directly on Solana mainnet", "Mint authority is disabled/not present", "Freeze authority is disabled/not present"], "flags": [], "missing": ["largest-account concentration"], "mint_auth": "disabled", "freeze_auth": "disabled", "verified": true}, {"symbol": "PENGUIN", "name": "Nietzschean Penguin", "dex": "PumpSwap", "price": 0.0005298323358496579, "liq": 125151.6727, "fdv": 529771.094733989, "vol": 567707.864777719, "chg24": 108.991, "gt": 70, "score": 96.0, "label": "WATCH", "reasons": ["Liquidity clears the minimum gate ($125,152)", "Volume/liquidity ratio is in the normal band (4.54x)", "FDV/liquidity is contained (4.2x)", "Buy/sell transaction flow is balanced (46% sells)", "Pool has survived 329 days", "Mint account verified directly on Solana mainnet", "Mint authority is disabled/not present", "Freeze authority is disabled/not present"], "flags": [], "missing": ["largest-account concentration"], "mint_auth": "disabled", "freeze_auth": "disabled", "verified": true}, {"symbol": "QEPE", "name": "Quantum Pepe", "dex": "PumpSwap", "price": 0.00023903487855530997, "liq": 51925.2343, "fdv": 230397.133336003, "vol": 640288.128892423, "chg24": -28.673, "gt": 76, "score": 82.0, "label": "REVIEW", "reasons": ["Liquidity clears the minimum gate ($51,925)", "FDV/liquidity is contained (4.4x)", "24h move is not extreme (-28.7%)", "Buy/sell transaction flow is balanced (39% sells)", "Pool age is 55.3h", "CoinGecko GT Score is strong (76/100)", "Mint account verified directly on Solana mainnet", "Mint authority is disabled/not present", "Freeze authority is disabled/not present"], "flags": ["Extreme volume/liquidity ratio (12.33x); wash-trading check needed"], "missing": ["largest-account concentration"], "mint_auth": "disabled", "freeze_auth": "disabled", "verified": true}, {"symbol": "Punch", "name": "パンチ", "dex": "PumpSwap", "price": 0.0024367631862096508, "liq": 339394.2638, "fdv": 2435989.09256564, "vol": 15098332.6576644, "chg24": 415.392, "gt": 89, "score": 80.0, "label": "REVIEW", "reasons": ["Liquidity is comparatively deep ($339,394)", "FDV/liquidity is contained (7.2x)", "Buy/sell transaction flow is balanced (43% sells)", "Pool has survived 310 days", "CoinGecko GT Score is strong (89/100)", "Mint account verified directly on Solana mainnet", "Mint authority is disabled/not present", "Freeze authority is disabled/not present"], "flags": ["Extreme volume/liquidity ratio (44.49x); wash-trading check needed", "Extreme 24h move (+415.4%)"], "missing": ["largest-account concentration"], "mint_auth": "disabled", "freeze_auth": "disabled", "verified": true}, {"symbol": "TWO", "name": "TwoStrangers", "dex": "PumpSwap", "price": 0.0012088648983349447, "liq": 91119.6265, "fdv": 1159242.85660117, "vol": 1924055.05555909, "chg24": -6.749, "gt": 38, "score": 74.0, "label": "REVIEW", "reasons": ["Liquidity clears the minimum gate ($91,120)", "FDV/liquidity is contained (12.7x)", "24h move is not extreme (-6.7%)", "Buy/sell transaction flow is balanced (49% sells)", "Pool age is 66.4h", "Mint account verified directly on Solana mainnet", "Mint authority is disabled/not present", "Freeze authority is disabled/not present"], "flags": ["Extreme volume/liquidity ratio (21.12x); wash-trading check needed"], "missing": ["largest-account concentration"], "mint_auth": "disabled", "freeze_auth": "disabled", "verified": true}, {"symbol": "CALYPSO", "name": "Claudeligula", "dex": "PumpSwap", "price": 0.0011797867523414465, "liq": 111961.1858, "fdv": 1164659.51798073, "vol": 6575548.94272724, "chg24": 2760.338, "gt": 55, "score": 58.0, "label": "REVIEW", "reasons": ["Liquidity clears the minimum gate ($111,961)", "FDV/liquidity is contained (10.4x)", "Buy/sell transaction flow is balanced (46% sells)", "Pool age is 10.4h", "Mint account verified directly on Solana mainnet", "Mint authority is disabled/not present", "Freeze authority is disabled/not present"], "flags": ["Extreme volume/liquidity ratio (58.73x); wash-trading check needed", "Extreme 24h move (+2760.3%)"], "missing": ["largest-account concentration"], "mint_auth": "disabled", "freeze_auth": "disabled", "verified": true}, {"symbol": "TA", "name": "Trump Accounts", "dex": "PumpSwap", "price": 0.00025355838442452723, "liq": 38185.511, "fdv": 234451.782008236, "vol": 4236921.51759504, "chg24": 1281.669, "gt": 68, "score": 58.0, "label": "REVIEW", "reasons": ["Liquidity clears the minimum gate ($38,186)", "FDV/liquidity is contained (6.1x)", "Buy/sell transaction flow is balanced (42% sells)", "Pool age is 9.3h", "Mint account verified directly on Solana mainnet", "Mint authority is disabled/not present", "Freeze authority is disabled/not present"], "flags": ["Extreme volume/liquidity ratio (110.96x); wash-trading check needed", "Extreme 24h move (+1281.7%)"], "missing": ["largest-account concentration"], "mint_auth": "disabled", "freeze_auth": "disabled", "verified": true}, {"symbol": "パンチ", "name": "Justice for punch", "dex": "PumpSwap", "price": 4.273768240460583e-05, "liq": 15962.5134, "fdv": 40783.8315778388, "vol": 2567812.13499076, "chg24": 73.891, "gt": 68, "score": 40.0, "label": "AVOID", "reasons": ["FDV/liquidity is contained (2.6x)", "Buy/sell transaction flow is balanced (44% sells)", "Pool age is 22.1h", "Mint account verified directly on Solana mainnet", "Mint authority is disabled/not present", "Freeze authority is disabled/not present"], "flags": ["Thin liquidity ($15,963)", "Extreme volume/liquidity ratio (160.87x); wash-trading check needed"], "missing": ["largest-account concentration"], "mint_auth": "disabled", "freeze_auth": "disabled", "verified": true}, {"symbol": "PUNCH", "name": "Remember Punch", "dex": "Raydium", "price": 9.782151178914752e-05, "liq": 22094.1388, "fdv": 97821.51179, "vol": 787608.717077967, "chg24": 57.069, "gt": 30, "score": 30.0, "label": "AVOID", "reasons": ["FDV/liquidity is contained (4.4x)", "Buy/sell transaction flow is balanced (44% sells)", "Pool age is 21.5h", "Mint account verified directly on Solana mainnet", "Mint authority is disabled/not present", "Freeze authority is disabled/not present"], "flags": ["Thin liquidity ($22,094)", "Extreme volume/liquidity ratio (35.65x); wash-trading check needed", "CoinGecko GT Score is weak (30/100)"], "missing": ["largest-account concentration"], "mint_auth": "disabled", "freeze_auth": "disabled", "verified": true}];
+const money=v=>v==null?"—":"$"+Math.round(v).toLocaleString("en-US");
+const pct=v=>v==null?"—":(v>=0?"+":"")+v.toFixed(1)+"%";
+const labels=["ALL","WATCH","REVIEW","AVOID","INSUFFICIENT_DATA"];
+const f=document.getElementById("filters"),tb=document.getElementById("rows");
+labels.forEach((l,i)=>{const b=document.createElement("button");b.textContent=l.replace("_"," ");
+ if(i===0)b.className="on";b.onclick=()=>{[...f.children].forEach(x=>x.className="");b.className="on";render(l)};f.appendChild(b)});
+function render(filter){
+ tb.innerHTML=DATA.filter(r=>filter==="ALL"||r.label===filter).map(r=>`
+ <tr><td><span class="sym">${r.symbol}</span><div class="sub">${r.name} · ${r.dex}</div>
+ <details><summary>Evidence</summary><ul>
+ ${r.reasons.map(x=>`<li>${x}</li>`).join("")}
+ ${r.flags.map(x=>`<li class="flag">⚠ ${x}</li>`).join("")}
+ ${r.missing.map(x=>`<li>Missing data: ${x}</li>`).join("")}
+ <li>Mint verified on Solana mainnet: ${r.verified?"yes":"no"} · mint authority ${r.mint_auth} · freeze authority ${r.freeze_auth}</li>
+ </ul></details></td>
+ <td><span class="badge b-${r.label}">${r.label.replace("_"," ")}</span></td>
+ <td class="score">${Math.round(r.score)}/100</td>
+ <td class="hide">${money(r.liq)}</td><td class="hide">${money(r.vol)}</td>
+ <td class="hide ${r.chg24>=0?"pos":"neg"}">${pct(r.chg24)}</td>
+ <td class="hide">${r.gt==null?"—":r.gt+"/100"}</td></tr>`).join("")
+ ||`<tr><td colspan="7" class="sub">No candidates with this label in the recorded run.</td></tr>`;
+}
+render("ALL");
+</script></body></html>

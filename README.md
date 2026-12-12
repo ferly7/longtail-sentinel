@@ -2,6 +2,8 @@
 
 **An auditable due-diligence agent for Solana long-tail tokens.**
 
+**Live dashboard:** https://ferly7.github.io/longtail-sentinel/ — verified live-scan verdicts (3 WATCH · 5 REVIEW · 2 AVOID), evidence per candidate.
+
 **Demo video (2:44):** https://youtu.be/JbY7nrlX5NE
 
 LongTail Sentinel scans trending and newly created Solana pools with the
