@@ -8,7 +8,7 @@ link aslinya ada. Tenggat submit: **16 Des 2026 06:59 WIB**
 
 - [x] Public GitHub repo: https://github.com/ferly7/longtail-sentinel
 - [x] Demo video (≤3 menit): https://youtu.be/JbY7nrlX5NE
-- [x] Build-in-public X post URL: https://x.com/SifaAnggriawan/status/2131638934610579611
+- [x] Build-in-public X posts: https://x.com/SifaAnggriawan/status/2131638934610579611, https://x.com/SifaAnggriawan/status/2131640376692031500, https://x.com/SifaAnggriawan/status/2131645562265141671
 - [x] Live app/demo link: https://github.com/ferly7/longtail-sentinel
 - Team X: @SifaAnggriawan
 
