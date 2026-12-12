@@ -58,3 +58,6 @@ Repo + demo video: [ADD LINKS]
 Lampiran: `assets/demo-terminal.png` atau tangkapan video demo.
 Setelah posting, simpan URL postingan X ini — dibutuhkan untuk submit
 Superteam (nama X tim + bukti build in public).
+
+
+Post 2 build-in-public (12 Des 2026): https://x.com/SifaAnggriawan/status/2131640376692031500
